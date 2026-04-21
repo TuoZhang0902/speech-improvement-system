@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Speech Coach Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header>
+        <h1>AI Speech Coach</h1>
+        <p>Dashboard & Practice</p>
+    </header>
+
+    <main>
+        <section>
+            <button class="btn-start">⏺ Start Practice Session</button>
+            <p><i>Status: Ready to listen...</i></p>
+        </section>
+
+        <hr>
+
+        <section class="container">
+            <h2>Latest Session: Practice</h2>
+            <p>
+                <strong>Duration:</strong> <span id="latest-duration">No session yet</span>
+            </p>
+
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h3 id="latest-wpm">--</h3>
+                    <p>Words Per Minute (WPM)</p>
+                </div>
+                <div class="stat-item">
+                    <h3 id="latest-filler-count">--</h3>
+                    <p>Filler Words Detected</p>
+                </div>
+                <div class="stat-item">
+                    <h3 id="latest-pace-feedback">--</h3>
+                    <p>Pace Feedback</p>
+                </div>
+            </div>
+
+            <h3>Transcript Analysis</h3>
+            <p class="transcript-box" id="latest-transcript">
+                No transcript yet.
+            </p>
+
+            <p id="latest-filler-feedback">
+                <i>No feedback yet.</i>
+            </p>
+        </section>
+
+        <section class="container">
+            <h2>Performance Visualizations</h2>
+            <p><i>(placeholders for Chart.js/Plotly)</i></p>
+            
+            <div class="chart-box">
+                [ Line Chart: Words Per Minute Over Time ]
+            </div>
+
+            <div class="chart-box">
+                [ Bar Chart: Breakdown of Top Filler Words (um, uh, literally) ]
+            </div>
+        </section>
+
+        <section>
+            <h2>Past Practice Sessions</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Session ID</th>
+                        <th>Date & Time</th>
+                        <th>WPM</th>
+                        <th>Filler Count</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>SESS-004</td>
+                        <td>2026-04-10 14:30</td>
+                        <td>145</td>
+                        <td>12</td>
+                        <td><a href="#">View Details</a></td>
+                    </tr>
+                    <tr>
+                        <td>SESS-003</td>
+                        <td>2026-04-08 09:15</td>
+                        <td>162 (Rushing)</td>
+                        <td>18</td>
+                        <td><a href="#">View Details</a></td>
+                    </tr>
+                    <tr>
+                        <td>SESS-002</td>
+                        <td>2026-04-05 16:45</td>
+                        <td>138</td>
+                        <td>25</td>
+                        <td><a href="#">View Details</a></td>
+                    </tr>
+                    <tr>
+                        <td>SESS-001</td>
+                        <td>2026-04-01 11:00</td>
+                        <td>130</td>
+                        <td>31</td>
+                        <td><a href="#">View Details</a></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+    
+</body>
+</html>
